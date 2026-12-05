@@ -1,0 +1,52 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "warrenbotfett"
+version = "2.0.0"
+description = "Autonomous stateful AI value investor trading on Trading 212 and benchmarked against S&P 500 Total Return."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "google-genai>=1.20.0",
+    "httpx>=0.28.0",
+    "logfire[httpx]>=3.21.0",
+    "numpy>=2.1.0",
+    "pydantic>=2.10.0",
+    "pydantic-ai>=1.0.0",
+    "pydantic-settings>=2.7.0",
+    "rich>=13.9.0",
+    "sqlite-vec>=0.1.6",
+    "tomli-w>=1.1.0",
+    "typer>=0.15.0",
+    "yfinance>=0.2.65",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "respx>=0.22.0",
+    "ruff>=0.12.0",
+]
+
+[project.scripts]
+warrenbot = "warrenbot.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/warrenbot"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

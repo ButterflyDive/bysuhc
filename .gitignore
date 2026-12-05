@@ -1,0 +1,36 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# Python & Packaging
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Tool caches
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.logfire/
+
+# SOPS / age Private Keys & Transient SQLite WAL Sidecars
+# Note: data/warrenbot.db IS tracked under Git LFS (see .gitattributes)
+age-key.txt
+*.agekey
+.env
+.env.*
+*.db-wal
+*.db-shm
+*.db-journal
+*.lock
+
+# OS & Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Untracked local / legacy scratch
+.legacy_scratch/
+listen-human-simulation/
